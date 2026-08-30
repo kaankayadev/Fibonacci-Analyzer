@@ -6,12 +6,13 @@ setlocal enabledelayedexpansion
 
 :main
 set /p num=Fibonacci dizisindeki kaç terimi istiyorsunus?= 
-echo %num% | findstr /r "^[0-9][0-9]*$" >nul
+echo(%num%| findstr /r /x "[0-9][0-9]*" >nul
 if errorlevel 1 (
-    echo Yalnızca sayı girmelisiniz.
+    echo Sadece sayı girmelisiniz.
     timeout /t 2 >nul
     goto main
 )
+
 if %num% LSS 1 (
     echo Girdiğiniz değer pozitif olmalıdır.
     echo Başa yönlendiriliyorsunuz.
